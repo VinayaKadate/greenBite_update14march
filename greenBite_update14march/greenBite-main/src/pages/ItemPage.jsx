@@ -86,13 +86,7 @@ function ItemPage() {
   const user = auth.currentUser;
   const userId = user ? user.uid : null;
   const alertedItemsRef = useRef(new Set());
-
-  useEffect(() => {
-    // Cleanup function to stop camera when component unmounts
-    return () => {
-      stopCamera();
-    };
-  }, []);
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
   // Update the useEffect hook to fetch data immediately after login
   useEffect(() => {
@@ -139,7 +133,7 @@ function ItemPage() {
       formData.append("image", blob);
 
       // Send to backend
-      const response = await axios.post("http://127.0.0.1:5000/predict", formData, {
+      const response = await axios.post(`${API_URL}/predict`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
@@ -207,6 +201,7 @@ function ItemPage() {
 
   // Add cleanup effect
   useEffect(() => {
+    // Cleanup function to stop camera when component unmounts
     return () => {
       stopCamera();
     };
@@ -245,20 +240,15 @@ function ItemPage() {
 
   const checkExpiryAndNotify = async () => {
     if (!userId || !user?.email || !notificationsEnabled) {
-      console.log('Notification check skipped:', { userId, email: user?.email, enabled: notificationsEnabled });
       return;
     }
 
-    console.log('Checking expiring items at:', new Date().toLocaleString());
-    
     const today = startOfDay(new Date());
     const expiringItems = foodItems.filter(item => {
       if (!item.expiryDate) return false;
       const daysLeft = differenceInDays(new Date(item.expiryDate), today);
       return daysLeft <= 7 && daysLeft >= 0;
     });
-  
-    console.log('Found expiring items:', expiringItems);
   
     if (expiringItems.length > 0) {
       try {
@@ -271,15 +261,15 @@ function ItemPage() {
           }))
         };
   
-        console.log('Sending email notification:', emailData);
+
   
-        const response = await axios.post('http://localhost:5000/api/send-expiry-notification', emailData, {
+        const response = await axios.post(`${API_URL}/api/send-expiry-notification`, emailData, {
           headers: {
             'Content-Type': 'application/json'
           }
         });
         
-        console.log('Email API response:', response.data);
+
   
         if (response.data.success) {
           setLastNotificationDate(today);
@@ -384,10 +374,7 @@ function ItemPage() {
       setNotificationsEnabled(true);
       setIsNotificationScheduled(true);
       
-      console.log('Notification preferences saved:', {
-        time: notificationTime,
-        enabled: true
-      });
+
       
       // Trigger immediate check
       await checkExpiryAndNotify();
@@ -436,7 +423,7 @@ function ItemPage() {
   };
 
   const toggleAlert = (itemId, currentStatus) => {
-    const itemRef = ref(database, `foodItems/${userId}/${itemId}`);
+    const itemRef = ref(database, `users/${userId}/foodItems/${itemId}`);
     update(itemRef, { alertEnabled: !currentStatus });
   };
       
@@ -448,7 +435,7 @@ function ItemPage() {
     formData.append("file", file);
 
     try {
-      const response = await fetch("http://127.0.0.1:5000/upload", {
+      const response = await fetch(`${API_URL}/upload`, {
         method: "POST",
         body: formData,
       });
@@ -472,15 +459,7 @@ function ItemPage() {
   };
 
   // Add notification preferences to Firebase
-  useEffect(() => {
-    if (userId) {
-      const userPrefsRef = ref(database, `users/${userId}/preferences`);
-      onValue(userPrefsRef, (snapshot) => {
-        const prefs = snapshot.val();
-        setNotificationsEnabled(prefs?.notifications ?? false);
-      });
-    }
-  }, [userId]);
+
 
   // Update notification preferences
   const handleNotificationToggle = async (enabled) => {
@@ -491,7 +470,7 @@ function ItemPage() {
         setNotificationsEnabled(enabled);
         toast.success(enabled ? 'Email notifications enabled' : 'Email notifications disabled');
       } catch (error) {
-        console.error('Error updating notification preferences:', error);
+
         toast.error('Failed to update notification settings');
       }
     }
@@ -514,7 +493,7 @@ function ItemPage() {
         
         toast.success('Notification time updated');
       } catch (error) {
-        console.error('Error updating notification time:', error);
+
         toast.error('Failed to update notification time');
       }
     }

@@ -31,72 +31,68 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { useAuth } from "@/UserContext"
 
-const data = {
-  user: {
-    name: "devikabongarde",
-    email: "d@example.com",
-    avatar: UserRound,
+const navMain = [
+  {
+    title: "Dashboard",
+    url: "/dashboard",
+    icon: LayoutDashboard
+   
   },
-  navMain: [
-    {
-      title: "Dashboard",
-      url: "/dashboard",
-      icon: LayoutDashboard
-     
-    },
-    {
-      title: "NGO Donations",
-      url: "/donations",
-      icon: CircleDollarSign,
-    },
-    {
-      title: "Crowd Funding",
-      url: "/crowdfunding",
-      icon: Users,
-    },
-    {
-      title: "Recipe Generator",
-      url: "/chatbot",
-      icon: CookingPot,
-    },
-    {
-      title: "Achievements",
-      url: "/achievements",
-      icon: Award,
-    },
-    /* {
-      title: "Documentation",
-      url: "/docs",
-      icon: BookOpen,
+  {
+    title: "NGO Donations",
+    url: "/donations",
+    icon: CircleDollarSign,
+  },
+  {
+    title: "Crowd Funding",
+    url: "/crowdfunding",
+    icon: Users,
+  },
+  {
+    title: "Recipe Generator",
+    url: "/chatbot",
+    icon: CookingPot,
+  },
+  {
+    title: "Achievements",
+    url: "/achievements",
+    icon: Award,
+  },
+  {
+    title: "About",
+    url: "/about",
+    icon: Info,
 
-    }, */
-    {
-      title: "About",
-      url: "/about",
-      icon: Info,
+  },
+];
 
-    },
-  ],
-  navSecondary: [
-    {
-      title: "Help & Feedback",
-      url: "/help",
-      icon: LifeBuoy,
-    },
+const navSecondary = [
+  {
+    title: "Help & Feedback",
+    url: "/help",
+    icon: LifeBuoy,
+  },
+];
 
-  ],
-  projects: [
-    {
-      name: "Food items",
-      url: "/items",
-      icon: Utensils,
-    },
-    
-  ],
-}
+const projects = [
+  {
+    name: "Food items",
+    url: "/items",
+    icon: Utensils,
+  },
+];
 
 export function AppSidebar(props) {
+  const { user } = useAuth();
+
+  const userData = {
+    name: user?.displayName || user?.email?.split('@')[0] || "Guest",
+    email: user?.email || "Not signed in",
+    avatar: UserRound,
+  };
+
   return (
     <Sidebar variant="inset" {...props}>
       <SidebarHeader>
@@ -117,13 +113,13 @@ export function AppSidebar(props) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavProjects projects={data.projects} />
-        <NavMain items={data.navMain} />
+        <NavProjects projects={projects} />
+        <NavMain items={navMain} />
 
-        <NavSecondary items={data.navSecondary} className="mt-auto" />
+        <NavSecondary items={navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser user={userData} />
       </SidebarFooter>
     </Sidebar>
   )

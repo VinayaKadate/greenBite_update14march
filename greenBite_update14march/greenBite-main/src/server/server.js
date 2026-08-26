@@ -24,8 +24,8 @@ const transporter = nodemailer.createTransport({
   port: 587,
   secure: false,
   auth: {
-    user: 'ajaysinggoutam@gmail.com',
-    pass: 'fqlk vqaq gbiy euby'
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS
   },
   tls: {
     rejectUnauthorized: false
@@ -61,7 +61,7 @@ app.post('/api/send-approval-email', async (req, res) => {
     const mailOptions = {
       from: {
         name: 'GreenBite Admin',
-        address: 'ajaysinggoutam@gmail.com'
+        address: process.env.SMTP_USER
       },
       to: email,
       subject: 'NGO Account Approved - GreenBite',
@@ -109,7 +109,7 @@ app.post('/api/send-expiry-notification', async (req, res) => {
     const mailOptions = {
       from: {
         name: 'GreenBite Notification',
-        address: 'ajaysinggoutam@gmail.com'
+        address: process.env.SMTP_USER
       },
       to: to,
       subject: 'Food Items Expiring Soon - GreenBite Alert',

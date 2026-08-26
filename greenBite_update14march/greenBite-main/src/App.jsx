@@ -1,9 +1,7 @@
 import { UserProvider } from '@/UserContext.jsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import { Suspense } from 'react';
 
 
-import Loading from './components/Loading';
 import About from './pages/About';
 import Account from './pages/Account';
 import Achievements from './pages/Achievements';
@@ -28,29 +26,24 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <ProtectedRoute />,
-    element: <Loading />, 
     children: [
-      {
-        children: [
-          { path: 'items', element: <ItemPage /> },
-          { path: 'help', element: <Help /> },
-          { path: 'ngo', element: <NGOPage /> },
-          { path: 'dashboard', element: <Dashboard /> },
-          { path: 'achievements', element: <Achievements /> },
-          { path: 'donations', element: <Ngodonations /> },
-          { path: 'crowdfunding', element: <Crowdfunding /> },
-          { path: 'chatbot', element: <Chatbot /> },
-          { path: 'docs', element: <Documentation /> },
-          { path: 'about', element: <About /> },
-          { path: 'account', element: <Account /> },
-          { path: 'admin', element: <Admin /> },
-        ],
-      },
+      { path: 'items', element: <ItemPage /> },
+      { path: 'help', element: <Help /> },
+      { path: 'ngo', element: <NGOPage /> },
+      { path: 'dashboard', element: <Dashboard /> },
+      { path: 'achievements', element: <Achievements /> },
+      { path: 'donations', element: <Ngodonations /> },
+      { path: 'crowdfunding', element: <Crowdfunding /> },
+      { path: 'chatbot', element: <Chatbot /> },
+      { path: 'docs', element: <Documentation /> },
+      { path: 'about', element: <About /> },
+      { path: 'account', element: <Account /> },
+      { path: 'admin', element: <Admin /> },
     ],
   },
   {
     path: '*',
-    element: <HomePage />,  // Changed from NotFound to HomePage
+    element: <NotFound />,
   },
 ]);
 

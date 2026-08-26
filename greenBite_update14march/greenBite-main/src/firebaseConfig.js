@@ -6,15 +6,15 @@ import { getFunctions } from "firebase/functions";
 import { getFirestore } from "firebase/firestore"; // Firestore import, if needed elsewhere
 import { getDatabase } from "firebase/database"; // Realtime Database import
 
-// Your web app's Firebase configuration
+// Firebase configuration from environment variables
 const firebaseConfig = {
-  apiKey: "AIzaSyAJUrNLTrC4eUH7H1cOT-BxuMl2xvKKBeo",
-  authDomain: "greenbite-254e4.firebaseapp.com",
-  databaseURL: "https://greenbite-254e4-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "greenbite-254e4",
-  storageBucket: "greenbite-254e4.firebasestorage.app",
-  messagingSenderId: "188773355781",
-  appId: "1:188773355781:web:4291fedd5a729b170ba76c"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
 

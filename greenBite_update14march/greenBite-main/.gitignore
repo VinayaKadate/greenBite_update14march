@@ -22,3 +22,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# ML Model weights (too large for git — host externally)
+*.pt
+
+# Vendored ML code (install via pip instead)
+yolov5/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Debug output
+processed.jpg
+
+# Old env file (replaced by .env.example)
+envSample

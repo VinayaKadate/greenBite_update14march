@@ -53,7 +53,8 @@ const AdminDashboard = () => {
   const handleApproveNGO = async (ngo) => {
     try {
       // First send the approval email
-      const emailResponse = await fetch('http://localhost:5000/api/send-approval-email', {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const emailResponse = await fetch(`${API_URL}/api/send-approval-email`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

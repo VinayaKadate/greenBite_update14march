@@ -39,17 +39,6 @@ const AuthPage = () => {
     }
   }, [adminCredentials]);
 
-  // Update the CardTitle and CardDescription section
-  <CardHeader>
-    <CardTitle>{role.charAt(0).toUpperCase() + role.slice(1)} Authentication</CardTitle>
-    <CardDescription>
-      {role === "ngo"
-        ? "Manage NGO donations and activities."
-        : role === "user"
-        ? "Access user features."
-        : "Admin features"}
-    </CardDescription>
-  </CardHeader>
 
   // In handleLogin function, update the navigation logic
   const handleLogin = async (e) => {

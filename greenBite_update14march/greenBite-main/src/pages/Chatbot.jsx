@@ -52,7 +52,7 @@ function Chatbot() {
     if (selectedIngredients.length === 0) return;
   
     setLoading(true);
-    const apiKey = "2367e708e0504f45b64916d5de5b2978";
+    const apiKey = import.meta.env.VITE_SPOONACULAR_API_KEY;
     const ingredientString = selectedIngredients.join(",");
     const url = `https://api.spoonacular.com/recipes/findByIngredients?ingredients=${ingredientString}&number=5&apiKey=${apiKey}`;
   

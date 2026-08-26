@@ -15,7 +15,6 @@ export const signUp = (email, password) => {
 
 // Sign In
 export const signIn = (email, password) => {
-  console.log("Signing in with email:", email);
   if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
     return Promise.reject("Invalid email or password type");
   }
