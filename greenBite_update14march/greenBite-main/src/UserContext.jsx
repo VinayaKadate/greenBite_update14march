@@ -21,22 +21,27 @@ export const UserProvider = ({ children }) => {
       setUser(user);
 
       if (user) {
-        // Fetch user data from Realtime Database to determine role
-        const userRef = ref(database, `users/${user.uid}`);
-        const userSnapshot = await get(userRef);
-        if (userSnapshot.exists()) {
-          const userData = userSnapshot.val();
-          setRole(userData.role);
-        } else {
-          // Check if the user is an NGO
-          const ngoRef = ref(database, `ngos/${user.uid}`);
-          const ngoSnapshot = await get(ngoRef);
-          if (ngoSnapshot.exists()) {
-            const ngoData = ngoSnapshot.val();
-            setRole(ngoData.role);
+        try {
+          // Fetch user data from Realtime Database to determine role
+          const userRef = ref(database, `users/${user.uid}`);
+          const userSnapshot = await get(userRef);
+          if (userSnapshot.exists()) {
+            const userData = userSnapshot.val();
+            setRole(userData.role);
           } else {
-            setRole(null);
+            // Check if the user is an NGO
+            const ngoRef = ref(database, `ngos/${user.uid}`);
+            const ngoSnapshot = await get(ngoRef);
+            if (ngoSnapshot.exists()) {
+              const ngoData = ngoSnapshot.val();
+              setRole(ngoData.role);
+            } else {
+              setRole(null);
+            }
           }
+        } catch (error) {
+          console.error("Error fetching user role from database:", error);
+          setRole(null);
         }
       } else {
         setRole(null);
