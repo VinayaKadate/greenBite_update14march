@@ -38,3 +38,7 @@ processed.jpg
 
 # Old env file (replaced by .env.example)
 envSample
+
+# Documentation
+implementation_plan.md
+improvements.md
